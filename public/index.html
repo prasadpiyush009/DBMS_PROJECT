@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grocery Management App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">🛒 GroceryDB</div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="tab-btn" data-tab="products">Products</button>
+      <button class="tab-btn" data-tab="customers">Customers</button>
+      <button class="tab-btn" data-tab="new-order">New Order</button>
+      <button class="tab-btn" data-tab="orders">Orders</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="tab-panel active">
+      <h1>Dashboard</h1>
+      <div class="stat-grid">
+        <div class="stat-card"><span id="stat-customers">0</span><label>Customers</label></div>
+        <div class="stat-card"><span id="stat-products">0</span><label>Products</label></div>
+        <div class="stat-card"><span id="stat-orders">0</span><label>Orders</label></div>
+        <div class="stat-card"><span id="stat-revenue">₹0</span><label>Revenue</label></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Top Products by Revenue</h2>
+          <table id="top-products-table"><thead><tr><th>Product</th><th>Units Sold</th><th>Revenue</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="card">
+          <h2>Top Customers by Spend</h2>
+          <table id="top-customers-table"><thead><tr><th>Customer</th><th>Orders</th><th>Spent</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="tab-panel">
+      <div class="section-head">
+        <h1>Products</h1>
+        <button class="btn-primary" id="open-add-product">+ Add Product</button>
+      </div>
+      <table id="products-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Supplier</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section id="customers" class="tab-panel">
+      <div class="section-head">
+        <h1>Customers</h1>
+        <button class="btn-primary" id="open-add-customer">+ Add Customer</button>
+      </div>
+      <table id="customers-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Address</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- NEW ORDER -->
+    <section id="new-order" class="tab-panel">
+      <h1>Place New Order</h1>
+      <div class="card">
+        <div class="form-row">
+          <label>Customer</label>
+          <select id="order-customer"></select>
+        </div>
+        <div class="form-row">
+          <label>Delivery Agent (optional)</label>
+          <select id="order-agent"><option value="">-- Not assigned yet --</option></select>
+        </div>
+
+        <h2>Items</h2>
+        <div id="order-items"></div>
+        <button type="button" class="btn-secondary" id="add-item-row">+ Add Item</button>
+
+        <div class="form-row">
+          <label>Payment Mode (optional - leave blank to pay later)</label>
+          <select id="order-payment-mode">
+            <option value="">-- Pay Later --</option>
+            <option value="CASH">Cash</option>
+            <option value="CARD">Card</option>
+            <option value="UPI">UPI</option>
+            <option value="NET_BANKING">Net Banking</option>
+            <option value="WALLET">Wallet</option>
+          </select>
+        </div>
+
+        <div class="order-total">Total: <span id="order-total">₹0.00</span></div>
+        <button class="btn-primary" id="submit-order">Place Order</button>
+        <div id="order-message"></div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="orders" class="tab-panel">
+      <h1>Orders</h1>
+      <table id="orders-table">
+        <thead><tr><th>ID</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th><th>Payment</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modal-add-product">
+    <div class="modal">
+      <h2>Add Product</h2>
+      <div class="form-row"><label>Name</label><input id="np-name" type="text"></div>
+      <div class="form-row"><label>Price</label><input id="np-price" type="number" step="0.01"></div>
+      <div class="form-row"><label>Stock</label><input id="np-stock" type="number"></div>
+      <div class="form-row"><label>Category</label><select id="np-category"></select></div>
+      <div class="form-row"><label>Supplier</label><select id="np-supplier"></select></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn-primary" id="save-product">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-add-customer">
+    <div class="modal">
+      <h2>Add Customer</h2>
+      <div class="form-row"><label>Name</label><input id="nc-name" type="text"></div>
+      <div class="form-row"><label>Email</label><input id="nc-email" type="email"></div>
+      <div class="form-row"><label>Phone</label><input id="nc-phone" type="text"></div>
+      <div class="form-row"><label>Address</label><input id="nc-address" type="text"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn-primary" id="save-customer">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-order-detail">
+    <div class="modal modal-wide">
+      <h2>Order Details</h2>
+      <div id="order-detail-body"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
